@@ -1,0 +1,31 @@
+# docker-compose.yml
+services:
+  db:
+    image: postgres:15
+    container_name: nest_postgres
+    ports:
+      - '5432:5432'
+    environment:
+      POSTGRES_USER: devuser
+      POSTGRES_PASSWORD: devpass
+      POSTGRES_DB: devdb
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+
+  api:
+    build:
+      context: .
+      dockerfile: Dockerfile.dev
+    container_name: nest_api
+    ports:
+      - '3000:3000'
+    volumes:
+      - .:/usr/src/app
+      - /usr/src/app/node_modules # 로컬 환경과 격리하기 위한 익명 볼륨 (유지)
+    depends_on:
+      - db
+    env_file:
+      - .env.dev
+
+volumes:
+  pgdata:

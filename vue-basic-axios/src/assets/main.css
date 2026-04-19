@@ -1,0 +1,38 @@
+@import './auth.css';
+/* 기본 리셋 및 레이아웃 설정 */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: 'Helvetica Neue', Arial, sans-serif;
+  background-color: #f8f9fa;
+  color: #333;
+}
+
+a {
+  text-decoration: none;
+  color: #2c3e50;
+  transition: color 0.2s;
+}
+
+a:hover {
+  color: #42b883;
+}
+
+/* 레이아웃 구조 잡기 */
+.layout-wrapper {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+.main-content {
+  flex: 1;
+  padding: 2rem;
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+}
